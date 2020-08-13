@@ -4,7 +4,7 @@
 
 At first, Hake will find `Hakefile` for make. If it doesn't exist, `Makefile` can be used.
 
-```shell
+```console
 $ cat Hakefile
 run:
     echo 1
@@ -20,7 +20,7 @@ They are associated with a `name` which is an ID for each invoking.
 
 You can pass a name by `--name`, or Hake generates a name automatically.
 
-```shell
+```console
 $ hake --name an_awesome_experiment run
 
 or
@@ -30,7 +30,7 @@ $ hake run  # with a auto-generated name.
 
 In make, the name can be read as ENV `name`.
 
-```make
+```console
 run:
     echo $(NAME)
 ```
@@ -39,7 +39,7 @@ run:
 
 Make can pass parameters
 
-```
+```console
 $ cat Makefile
 # default values
 ALPHA := 1
@@ -62,7 +62,7 @@ Hake supports you.
 
 ### comma is Choice.
 
-```
+```console
 $ hake run ALPHA=1,2,3 BETA=4,5
 ```
 
@@ -70,7 +70,7 @@ This command invokes six experiments (parameters are chose from Cartesian-produc
 
 ### dot-dot is Range.
 
-```
+```console
 $ hake run ALPHA=1..3 BETA=4..5
 ```
 
@@ -92,8 +92,23 @@ When your program outputs metric (Accuracy, F1-score, loss...) with proper forma
 
 The metric be passed by `--metric`. And if you want to maximize it, put `+` as a prefix. Otherwise, put `-`.
 
-```shell
+```console
 $ hake --metric +acc run  # maximize "acc"
 
 $ hake --metric -loss run  # minimize "loss"
 ```
+
+## 4. Logging Everything
+
+All standard output in make will be logged and saved as `.hake_log/${name}_${time}.log`
+
+### 4.1 Metric Logging
+
+Metric is special.
+Print a JSON in one-line to stdout:
+
+```json
+{"metric": "acc", "value": 0.31}
+```
+
+Hake detect all `{"metric": ..., "value": ...}`. They are used for parameter tuning or visualize.
