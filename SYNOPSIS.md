@@ -1,6 +1,99 @@
-## 1. hake is make.
+## 1. Hake is Make.
 
 `hake <target>` invokes `make <target>`.
-Hake uses `Makefile` for make.
 
+At first, Hake will find `Hakefile` for make. If it doesn't exist, `Makefile` can be used.
 
+```shell
+$ cat Hakefile
+run:
+    echo 1
+
+$ hake run
+1
+```
+
+## 2. Name is All You Need.
+
+Hake will do logging everything.
+They are associated with a `name` which is an ID for each invoking.
+
+You can pass a name by `--name`, or Hake generates a name automatically.
+
+```shell
+$ hake --name an_awesome_experiment run
+
+or
+
+$ hake run  # with a auto-generated name.
+```
+
+In make, the name can be read as ENV `name`.
+
+```make
+run:
+    echo $(NAME)
+```
+
+## 3. Hyper parameters
+
+Make can pass parameters
+
+```
+$ cat Makefile
+# default values
+ALPHA := 1
+BETA := 2
+
+run:
+    echo $(ALPHA) ${BETA}  # reference
+
+$ make run ALPHA=4
+echo 4 2
+4 2
+```
+
+You can use this also in Hakefile.
+
+## 3.1 Parameter Range
+
+In machine learning, You wanna run experiments with various parameters.
+Hake supports you.
+
+### comma is choice.
+
+```
+$ hake run ALPHA=1,2,3 BETA=4,5
+```
+
+This command invokes six experiments (parameters are chose from Cartesian-product: `(1, 4), (2, 4), (3, 4), (1, 5), (2, 5), (3, 5)`).
+
+### dot-dot is Range.
+
+```
+$ hake run ALPHA=1..3 BETA=4..5
+```
+
+`<begin>..<end>` is a closed interval of integers. For example, `1..3` = `1,2,3`.
+
+### dot-dot-dot is also Range.
+
+`<begin>...<end>` is an interval `[begin, end]` of float numbers.
+Of course, All float numbers of the interval cannot be enumerated (because too large!).
+Hake splits it into 10 segments. Then, for example, `0...1` is `0,0.1,0.2 ... 0.9,1`.
+
+If you want specify the step value, `<begin>...<second>...<last>` works.
+`0...0.2...1` is `0,0.2,0.4,0.6,0.8,1`.
+
+## 3.2 Parameter Tuning
+
+Since Hake invokes all experiments with ranged parameters by default, the number becomes too large soon.
+When your program outputs metric (Accuracy, F1-score, loss...) with proper format, Hake can search good parameters efficiently.
+
+The metric be passed by `--metric`. And if you want to maximize it, put `+` as a prefix. Otherwise, put `-`.
+
+```shell
+$ hake --metric +acc run  # maximize "acc"
+
+$ hake --metric -loss run  # minimize "loss"
+```
