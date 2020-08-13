@@ -66,7 +66,7 @@ Hake supports you.
 $ hake run ALPHA=1,2,3 BETA=4,5
 ```
 
-This command invokes six experiments (parameters are chose from Cartesian-product: `(1, 4), (2, 4), (3, 4), (1, 5), (2, 5), (3, 5)`).
+This command invokes six experiments (parameters are chosen from Cartesian-product: `(1, 4), (2, 4), (3, 4), (1, 5), (2, 5), (3, 5)`).
 
 ### dot-dot is Range.
 
