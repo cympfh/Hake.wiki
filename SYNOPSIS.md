@@ -35,7 +35,7 @@ run:
     echo $(NAME)
 ```
 
-## 3. Hyper parameters
+## 3. Hyper Parameters
 
 Make can pass parameters
 
@@ -60,7 +60,7 @@ You can use this also in Hakefile.
 In machine learning, You wanna run experiments with various parameters.
 Hake supports you.
 
-### comma is choice.
+### comma is Choice.
 
 ```
 $ hake run ALPHA=1,2,3 BETA=4,5
