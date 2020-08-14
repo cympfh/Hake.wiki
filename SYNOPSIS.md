@@ -68,13 +68,16 @@ $ hake run ALPHA=1,2,3 BETA=4,5
 
 This command invokes six experiments (parameters are chosen from Cartesian-product: `(1, 4), (2, 4), (3, 4), (1, 5), (2, 5), (3, 5)`).
 
-### dot-dot is Range.
+### dot-dot is Int-Range.
 
 ```console
 $ hake run ALPHA=1..3 BETA=4..5
 ```
 
 `<begin>..<end>` is a closed interval of integers. For example, `1..3` = `1,2,3`.
+
+`<begin>..<second>..<end>` can take skip-width. The skip is the difference `<second>` and `<begin>`.
+For example, `1..3..8` = `1,3,5,7` and `0..10..50` is `0,10,20,30,40,50`.
 
 ### dot-dot-dot is also Range.
 
