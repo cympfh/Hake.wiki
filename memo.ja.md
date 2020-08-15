@@ -9,7 +9,7 @@
 - [x] ロギング
     - [x] 実験パラメータ
     - [x] stdout
-    - [ ] commit hash
+    - [x] commit hash
     - [ ] metric
         - 一つの実験中でも時刻に紐付けたい場合（学習曲線）もある
 - [ ] --metric, パラメータチューニング
