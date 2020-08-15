@@ -96,9 +96,9 @@ When your program outputs metric (Accuracy, F1-score, loss...) with proper forma
 The metric be passed by `--metric`. And if you want to maximize it, put `+` as a prefix. Otherwise, put `-`.
 
 ```console
-$ hake --metric +acc run  # maximize "acc"
+$ hake --max acc run  # maximize "acc"
 
-$ hake --metric -loss run  # minimize "loss"
+$ hake --min loss run  # minimize "loss"
 ```
 
 ## 4. Logging Everything
