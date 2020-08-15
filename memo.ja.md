@@ -10,10 +10,10 @@
     - [x] 実験パラメータ
     - [x] stdout
     - [x] commit hash
-    - [ ] metric
+    - [x] metric
         - 一つの実験中でも時刻に紐付けたい場合（学習曲線）もある
 - [ ] --metric, パラメータチューニング
-    - [ ] 差分進化 https://cympfh.cc/aiura/differential-evolution
+    - [x] 差分進化 https://cympfh.cc/aiura/differential-evolution
     - [ ] 並列
         - パラメータは全部環境変数で渡す設計
 - [ ] ビューワ
