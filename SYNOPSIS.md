@@ -103,7 +103,7 @@ $ hake --min loss run  # minimize "loss"
 
 ## 4. Logging Everything
 
-All standard output in make will be logged and saved as `.hake/log/${name}_${time}.log`
+All standard output in make will be logged and saved as `.hake/log/${date}_${name}_${HID}.log`
 
 ### 4.1 Metric Logging
 
