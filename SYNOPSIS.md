@@ -93,7 +93,8 @@ If you want specify the step value, `<begin>...<second>...<last>` works.
 Since Hake invokes all experiments with ranged parameters by default, the number becomes too large soon.
 When your program outputs metric (Accuracy, F1-score, loss...) with proper format, Hake can search good parameters efficiently.
 
-The metric be passed by `--metric`. And if you want to maximize it, put `+` as a prefix. Otherwise, put `-`.
+The metric be passed by `--max` or `--min`.
+Hake will maximize or minimize the value.
 
 ```console
 $ hake --max acc run  # maximize "acc"
